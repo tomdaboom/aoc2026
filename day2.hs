@@ -3,8 +3,7 @@ module Main where
 main :: IO ()
 main = do
     let path = "inputs/day2input.txt"
-    fileString <- readFile path
-    let cs = charToNum <$> fileString
+    cs <- map charToNum <$> readFile path
 
     putStr "Part 1: "
     print $ distance cs
