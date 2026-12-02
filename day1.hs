@@ -13,19 +13,20 @@ main = do
     fileString <- readFile path
     case parse numbers path fileString of
         Left err -> putStr (errorBundlePretty err)
-        Right ns -> do
-            let freqmap = numbersToCount ns 
+        Right ns -> sol ns
+
+sol :: [Int] -> IO ()
+sol ns = do
+    let freqmap = numbersToCount ns 
             
-            putStr "Part 1: "
-            print $ topThree freqmap
-            
-            putStr "Part 2: "
-            print $ botThree freqmap
+    putStr "Part 1: "
+    print $ topThree freqmap
+    
+    putStr "Part 2: "
+    print $ botThree freqmap
 
 -- Parser
-type Parser = Parsec Void String
-
-numbers :: Parser [Int]
+numbers :: Parsec Void String [Int]
 numbers = L.decimal `sepEndBy` newline
 
 -- Convert numbers to a map of frequencies
