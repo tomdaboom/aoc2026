@@ -10,7 +10,11 @@ main = do
     fileString <- readFile path
     case parse colours path fileString of
         Left err -> putStr (errorBundlePretty err)
-        Right cs -> print $ maxDist $ instrCounts cs
+        Right cs -> do 
+            putStr "Part 1: "
+            print $ distance cs
+            putStr "Part 2: "
+            print $ maxDist cs
 
 -- Parser
 type Parser = Parsec Void String
@@ -44,10 +48,6 @@ distanceFrom _ []      = 0
 distanceFrom d (c:cs) = fromTo d c + distanceFrom c cs
 
 -- Task 2
-
-instrCounts :: [Int] -> (Int, Int, Int, Int, Int, Int)
-instrCounts xs = (instrs 0, instrs 1, instrs 2, instrs 3, instrs 4, instrs 5)
+maxDist :: [Int] -> Int
+maxDist xs = 6*sum (instrs <$> [0..5]) - 5
     where instrs i = length $ filter (==i) xs
-
-maxDist :: (Int, Int, Int, Int, Int, Int) -> Int
-maxDist (r, o, y, g, b, v) = 6*(r + o + y + g + b + v) - 5
