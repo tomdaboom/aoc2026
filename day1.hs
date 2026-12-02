@@ -15,7 +15,11 @@ main = do
     let presult = parse numbers  "inputs/day1input.txt" fileString
     case presult of
         Left err -> putStr (errorBundlePretty err)
-        Right ns -> print $ product $ topThree $ numbersToCount ns
+        Right ns -> do 
+            putStr "Part 1: "
+            print $ product $ topThree $ numbersToCount ns
+            putStr "Part 2: "
+            print $ product $ botThree $ numbersToCount ns
 
     return ()
 
@@ -33,6 +37,11 @@ numbersToCount (x:xs) =
         Nothing -> M.insert x 1 ks
         Just n  -> M.insert x (n+1) ks
 
+comparator :: (Ord a, Ord k) => M.Map k a -> k -> k -> Ordering
+comparator imap i j = compare (M.lookup j imap) (M.lookup i imap)
+
 topThree :: M.Map Int Int -> [Int]
-topThree imap = take 3 $ 
-    sortBy (\i j -> compare (M.lookup i imap) (M.lookup j imap)) (M.keys imap)
+topThree imap = take 3 $ sortBy (comparator imap) (M.keys imap)
+
+botThree :: M.Map Int Int -> [Int]
+botThree imap = take 3 $ sortBy (flip $ comparator imap) (M.keys imap)

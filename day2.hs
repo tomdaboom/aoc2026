@@ -27,7 +27,7 @@ colour = choice
     , 3 <$ char 'g'
     , 4 <$ char 'b'
     , 5 <$ char 'v'
-    ] <?> "colour (r, o, y, g, b or v)"
+    ]
 
 colours :: Parser [Int]
 colours = many colour <* optional newline <* eof
@@ -44,7 +44,7 @@ fromTo x y
     | otherwise = 0
 
 distanceFrom :: Int -> [Int] -> Int
-distanceFrom _ []      = 0
+distanceFrom _ []     = 0
 distanceFrom d (c:cs) = fromTo d c + distanceFrom c cs
 
 -- Task 2
