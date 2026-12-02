@@ -1,0 +1,25 @@
+# Cabal / GHC build output
+dist-newstyle/
+dist/
+cabal.project.local
+cabal.project.local~
+.ghc.environment.*
+*.o
+*.hi
+*.dyn_o
+*.dyn_hi
+
+# Haskell tooling
+.stack-work/
+.hie/
+.hls/
+
+# Puzzle inputs (personal to each account; Advent of Code asks that they not be shared)
+inputs/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
