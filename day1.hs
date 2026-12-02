@@ -10,18 +10,15 @@ import Data.List (sortBy)
 
 main :: IO ()
 main = do
-    fileString <- readFile "inputs/day1input.txt"
-
-    let presult = parse numbers  "inputs/day1input.txt" fileString
-    case presult of
+    let path = "inputs/day1input.txt"
+    fileString <- readFile path
+    case parse numbers path fileString of
         Left err -> putStr (errorBundlePretty err)
         Right ns -> do 
             putStr "Part 1: "
             print $ product $ topThree $ numbersToCount ns
             putStr "Part 2: "
             print $ product $ botThree $ numbersToCount ns
-
-    return ()
 
 -- Parser
 type Parser = Parsec Void String
