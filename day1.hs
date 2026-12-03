@@ -31,10 +31,8 @@ numbers = L.decimal `sepEndBy` newline
 
 -- Convert numbers to a map of frequencies
 numbersToCount :: [Int] -> M.Map Int Int
-numbersToCount []     = M.empty
-numbersToCount (x:xs) = 
-    let ks = numbersToCount xs in
-    case M.lookup x ks of
+numbersToCount = foldr go M.empty where
+    go x ks = case M.lookup x ks of
         Nothing -> M.insert x 1 ks
         Just n  -> M.insert x (n+1) ks
 
