@@ -51,7 +51,7 @@ formsRotSquare r c x y ts = S.member (r+x, c+y) ts && S.member (r+y, c-x) ts && 
 -- Similar derivation gives O(n^(5/2)) in the worst case
 rotSquares :: Int -> Trees -> Int
 rotSquares dim ts = length [ () |
-    (r, c) <- S.toList ts,
-    i <- [1..dim], j <- [0..dim],
-    formsRotSquare r c i j ts
+    (r, c) <- S.toList ts,        -- Every tree
+    i <- [1..dim], j <- [0..dim], -- Every possible offset to the bottom-right corner
+    formsRotSquare r c i j ts     -- Does this form a square?
     ]
