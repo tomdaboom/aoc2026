@@ -7,7 +7,6 @@ main :: IO ()
 main = do
     let path = "inputs/day1input.txt"
     ns <- map read . lines <$> readFile path
-
     let freqmap = numbersToCount ns 
             
     putStr "Part 1: "
@@ -24,7 +23,7 @@ numbersToCount = foldr go M.empty where
         Just n  -> M.insert x (n+1) ks
 
 -- Compare two IDs according to a given frequency map
-comparator :: (Ord a, Ord k) => M.Map k a -> k -> k -> Ordering
+comparator :: M.Map Int Int -> Int -> Int -> Ordering
 comparator imap i j = compare (M.lookup j imap) (M.lookup i imap)
 
 -- Get the product of the first three after sorting according to a comparator
