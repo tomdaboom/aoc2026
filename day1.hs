@@ -1,22 +1,13 @@
 module Main where
 
-import Data.Void (Void)
-import Text.Megaparsec
-import Text.Megaparsec.Char
-import qualified Text.Megaparsec.Char.Lexer as L
 import qualified Data.Map as M
 import Data.List (sortBy)
 
 main :: IO ()
 main = do
     let path = "inputs/day1input.txt"
-    fileString <- readFile path
-    case parse numbers path fileString of
-        Left err -> putStr (errorBundlePretty err)
-        Right ns -> sol ns
+    ns <- map read . lines <$> readFile path
 
-sol :: [Int] -> IO ()
-sol ns = do
     let freqmap = numbersToCount ns 
             
     putStr "Part 1: "
@@ -24,10 +15,6 @@ sol ns = do
     
     putStr "Part 2: "
     print $ botThree freqmap
-
--- Parser
-numbers :: Parsec Void String [Int]
-numbers = L.decimal `sepEndBy` newline
 
 -- Convert numbers to a map of frequencies
 numbersToCount :: [Int] -> M.Map Int Int

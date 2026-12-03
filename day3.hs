@@ -29,7 +29,7 @@ stringToTrees ls = S.fromList [ (r, c) |
 -- Task 1
 
 -- Does the tree with bottom-left corner (r,c) subtend a square with sidelength n? 
--- Runs in O(log t), where t <= O(dim^2) is the number of trees
+-- Runs in O(log t), where t <= dim^2 is the number of trees
 formsSquare :: Int -> Int -> Int -> Trees -> Bool
 formsSquare r c n ts = S.member (r+n, c) ts && S.member (r, c+n) ts && S.member (r+n, c+n) ts
 
