@@ -26,3 +26,8 @@ executable day3
     import:           shared
     main-is:          day3.hs
     hs-source-dirs:   .
+
+executable day4
+    import:           shared
+    main-is:          day4.hs
+    hs-source-dirs:   .
