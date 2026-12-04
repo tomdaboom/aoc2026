@@ -28,7 +28,7 @@ validLength _ []         = True
 validLength l ((c,i):is) = 
     -- Check that every character in cs doesn't force a disagreement with c at i 
     and [ mod i l /= mod j l | (d, j) <- is, d /= c ]  
-    -- Recursively check if l works for the prefix of indices
+    -- Recursively check if l works for the rest of the indices
     && validLength l is 
 
 -- Find the smallest i that satisfies nWorksForIndices i

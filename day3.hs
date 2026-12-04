@@ -35,8 +35,7 @@ squares :: Int -> Trees -> Int
 squares dim ts = length [ () |
     (r, c) <- S.toList ts, -- Every tree
     i <- [1..dim],         -- Every possible sidelength
-    formsSquare r c i ts   -- Does this form a square?
-    ] 
+    formsSquare r c i ts ] -- Does this form a square? 
 
 -- Does the tree with bottom-left corner (r,c) and bottom-right corner located at (r,c) + (x,y) form a square?
 -- Also runs in O(log t)

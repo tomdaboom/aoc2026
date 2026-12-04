@@ -11,13 +11,12 @@ main = do
     print $ distance cs
 
     putStr "Part 2: "
-    print $ maxDist $ length cs
+    print $ 6*length cs - 5
 
 -- Each colour is embedded as an integer from 0 to 5
 charToNum :: Char -> Int
 charToNum c = case elemIndex c "roygbv" of { Just i -> i; Nothing -> -1 }
 
--- Task 1
 distance :: [Int] -> Int
 distance = distanceFrom 0 where
     -- Total the distances from the colours list
@@ -28,7 +27,3 @@ distance = distanceFrom 0 where
     dist x y = case compare x y of
         LT -> y - x
         _  -> (y - x) + 6
-
--- Task 2
-maxDist :: Int -> Int
-maxDist n = 6*n - 5
