@@ -32,10 +32,10 @@ toIndices cs = reverse [ (c, i) | (c, i) <- zip cs [0..], c /= '?' ]
 -- Check if there exists a string that generates a given code
 validLength :: Int -> Idxs -> Bool
 validLength _ []         = True
-validLength n ((c,i):cs) = validLength n cs && -- Recursively check if n works for the prefix of indices
-    and [ mod i n /= mod j n | (d, j) <- cs, d /= c ]    -- Check that every character in cs doesn't force a disagreement with c at i 
+validLength n ((c,i):cs) = validLength n cs &&        -- Recursively check if n works for the prefix of indices
+    and [ mod i n /= mod j n | (d, j) <- cs, d /= c ] -- Check that every character in cs doesn't force a disagreement with c at i 
 
--- Find the smallest i that satisfied nWorksForIndices i
+-- Find the smallest i that satisfies nWorksForIndices i
 minCode :: Code -> Int
 minCode cs = go 1 where 
     is = toIndices $ trunc cs
