@@ -1,5 +1,7 @@
 module Main where
 
+import Data.List (elemIndex)
+
 main :: IO ()
 main = do
     let path = "inputs/day2input.txt"
@@ -13,13 +15,7 @@ main = do
 
 -- Each colour is embedded as an integer from 0 to 5
 charToNum :: Char -> Int
-charToNum 'r' = 0
-charToNum 'o' = 1
-charToNum 'y' = 2
-charToNum 'g' = 3
-charToNum 'b' = 4
-charToNum 'v' = 5
-charToNum  _  = -1
+charToNum c = case elemIndex c "roygbv" of { Just i -> i; Nothing -> -1 }
 
 -- Task 1
 distance :: [Int] -> Int

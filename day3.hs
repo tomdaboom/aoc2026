@@ -23,10 +23,7 @@ stringToTrees :: [String] -> Trees
 stringToTrees ls = S.fromList [ (r, c) | 
     (r, l) <- zip [0..] ls, 
     (c, v) <- zip [0..] l, 
-    v == '#'
-    ]
-
--- Task 1
+    v == '#' ]
 
 -- Does the tree with bottom-left corner (r,c) subtend a square with sidelength n? 
 -- Runs in O(log t), where t <= dim^2 is the number of trees
@@ -41,17 +38,17 @@ squares dim ts = length [ () |
     formsSquare r c i ts   -- Does this form a square?
     ] 
 
--- Task 2
-
 -- Does the tree with bottom-left corner (r,c) and bottom-right corner located at (r,c) + (x,y) form a square?
 -- Also runs in O(log t)
 formsRotSquare :: Int -> Int -> Int -> Int -> Trees -> Bool
-formsRotSquare r c x y ts = S.member (r+x, c+y) ts && S.member (r+y, c-x) ts && S.member (r+y+x, c-x+y) ts
+formsRotSquare r c x y ts = 
+    S.member (r+x, c+y) ts && 
+    S.member (r+y, c-x) ts && 
+    S.member (r+y+x, c-x+y) ts
 
 -- Similar derivation gives O(n^(5/2)) in the worst case
 rotSquares :: Int -> Trees -> Int
 rotSquares dim ts = length [ () |
     (r, c) <- S.toList ts,        -- Every tree
     i <- [1..dim], j <- [0..dim], -- Every possible offset to the bottom-right corner
-    formsRotSquare r c i j ts     -- Does this form a square?
-    ]
+    formsRotSquare r c i j ts ]   -- Does this form a square?
