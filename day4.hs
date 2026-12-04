@@ -5,8 +5,8 @@ main = do
     let path = "inputs/day4input.txt"
     fs <- readFile path
 
-    let codes   = lines fs --map trunc $ lines fs
-    let bigCode = filter (/= '\n') fs --trunc $ filter (/= '\n') fs
+    let codes   = lines fs
+    let bigCode = filter (/= '\n') fs
 
     putStr "Task 1: "
     print $ sum $ map minCode codes
