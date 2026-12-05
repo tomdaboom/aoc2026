@@ -15,7 +15,7 @@ cabal.project.local~
 .hls/
 
 # Puzzle inputs (personal to each account; Advent of Code asks that they not be shared)
-inputs/
+inputs/*
 
 # Editors and OS
 .vscode/
