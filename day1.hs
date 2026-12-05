@@ -1,5 +1,4 @@
 module Main where
-
 import qualified Data.Map as M
 import Data.List (sortBy)
 

@@ -21,22 +21,19 @@ type Idxs = [(Char, Int)]
 toIndices :: Code -> Idxs
 toIndices cs = [ (c, i) | (c, i) <- zip cs [0..], c /= '?' ]
 
--- Check if there exists a string that generates a given code
--- Runs in time O(n^2), where n is the length of the input code
+-- Check if there exists a string of length l that generates an index-representation of a given code
+-- Runs in time O(n*t) = O(n^2), where n is the length of the input code and t is the number of nonempty input colours
 validLength :: Int -> Idxs -> Bool
 validLength _ []         = True
 validLength l ((c,i):is) = 
-    -- Check that every character in cs doesn't force a disagreement with c at i 
-    and [ mod i l /= mod j l | (d, j) <- is, d /= c ]  
-    -- Recursively check if l works for the rest of the indices
-    && validLength l is 
+    and [ mod i l /= mod j l | -- mod i l is c's index in any solution string of length l
+        (d, j) <- is, d /= c ] -- if mod j l == mod i l, and d /= c, then (c,i) and (d,j) conflict in l
+    && validLength l is        -- Check if l works for the rest of the indices
 
--- Find the smallest i that satisfies nWorksForIndices i
--- Runs in time O(l * n^2) <= O(n^3), where l is the size of the minimum code
+-- Find the smallest i that satisfies validLength i
+-- Runs in time O(l * n^2) = O(n^3), where l is the size of the minimum code
 -- In practice, for large n, l is much smaller than n
 minCode :: Code -> Int
 minCode cs = go 1 where 
-    is = toIndices cs
-    go l
-        | validLength l is = l
-        | otherwise        = go (l+1)
+    is   = toIndices cs
+    go l = if validLength l is then l else go (l+1)
