@@ -1,5 +1,4 @@
 module Main where
-
 import Numeric (showOct)
 import Data.Void (Void)
 import Text.Megaparsec
